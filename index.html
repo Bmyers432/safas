@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Safa's Pizza</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #111;
+  color: white;
+}
+
+header {
+  background: url('https://images.unsplash.com/photo-1601924582975-7e4f1c9c2f4f') center/cover;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.btn {
+  background: red;
+  padding: 10px 20px;
+  margin: 5px;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.card {
+  background: #222;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+#cart {
+  position: fixed;
+  right: 0;
+  top: 0;
+  background: black;
+  width: 250px;
+  height: 100%;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Safa's Pizza</h1>
+  <p>Order Online • Pickup or Delivery</p>
+  <button class="btn" onclick="scrollToMenu()">Order Now</button>
+</header>
+
+<div id="cart">
+  <h3>🛒 Cart</h3>
+  <ul id="cartItems"></ul>
+  <p>Total: $<span id="total">0</span></p>
+  <button class="btn" onclick="checkout()">Checkout</button>
+</div>
+
+<section id="menu" class="grid">
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65">
+  <h3>Meat Lover Pizza</h3>
+  <p>$11.99</p>
+  <button class="btn" onclick="addToCart('Meat Lover Pizza',11.99)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+  <h3>Buffalo Chicken Pizza</h3>
+  <p>$11.99</p>
+  <button class="btn" onclick="addToCart('Buffalo Pizza',11.99)">Add</button>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5">
+  <h3>Mozzarella Sticks</h3>
+  <p>$6.99</p>
+  <button class="btn" onclick="addToCart('Mozzarella Sticks',6.99)">Add</button>
+</div>
+
+</section>
+
+<section style="text-align:center;">
+  <h2>Find Us</h2>
+  <p>38 N Dundalk Ave, Dundalk, MD</p>
+  <a href="https://www.google.com/maps?q=38+N+Dundalk+Ave+Dundalk+MD" target="_blank">
+    <button class="btn">Get Directions</button>
+  </a>
+</section>
+
+<footer>
+  <p>© 2026 Safa's Pizza</p>
+</footer>
+
+<script>
+let total = 0;
+
+function addToCart(name, price) {
+  let li = document.createElement("li");
+  li.textContent = name + " - $" + price;
+  document.getElementById("cartItems").appendChild(li);
+
+  total += price;
+  document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function checkout() {
+  alert("Connect Stripe or Square to accept payments.");
+}
+
+function scrollToMenu() {
+  document.getElementById("menu").scrollIntoView();
+}
+</script>
+
+</body>
+</html>
